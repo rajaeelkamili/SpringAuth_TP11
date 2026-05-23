@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des utilisateurs</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { max-width: 900px; margin: auto; background: white;
+                     padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+        h1 { color: #dc3545; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th { background: #dc3545; color: white; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #dee2e6; }
+        tr:hover { background: #f8f9fa; }
+        .badge-admin { background: #dc3545; color: white; padding: 2px 8px;
+                       border-radius: 10px; font-size: .8rem; }
+        .badge-user  { background: #007bff; color: white; padding: 2px 8px;
+                       border-radius: 10px; font-size: .8rem; }
+        .btn { display: inline-block; padding: 8px 16px; background: #6c757d;
+               color: white; text-decoration: none; border-radius: 4px;
+               margin-top: 1rem; border: none; cursor: pointer; font-size: 1rem; }
+        .btn:hover { background: #5a6268; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>👥 Liste des utilisateurs</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nom d'utilisateur</th>
+                <th>Rôles</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.username}"></td>
+                <td>
+                    <span th:each="role : ${user.roles}">
+                        <span th:classappend="${role.name == 'ROLE_ADMIN'} ? 'badge-admin' : 'badge-user'"
+                              th:text="${role.name}"></span>
+                    </span>
+                </td>
+                <td th:text="${user.active} ? '✅ Actif' : '❌ Inactif'"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/admin/dashboard" class="btn">← Retour</a>
+</div>
+</body>
+</html>

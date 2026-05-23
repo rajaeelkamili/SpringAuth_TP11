@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Mon Profil</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { max-width: 800px; margin: auto; background: white;
+                     padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+        h1 { color: #007bff; }
+        .info-row { display: flex; justify-content: space-between;
+                    padding: 12px 0; border-bottom: 1px solid #dee2e6; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #343a40; }
+        .badge-role { background: #007bff; color: white; padding: 2px 10px;
+                      border-radius: 10px; font-size: .85rem; margin-right: 4px; }
+        .badge-admin { background: #dc3545; color: white; padding: 2px 10px;
+                       border-radius: 10px; font-size: .85rem; margin-right: 4px; }
+        .btn { display: inline-block; padding: 8px 16px; background: #6c757d;
+               color: white; text-decoration: none; border-radius: 4px;
+               margin-top: 1.5rem; }
+        .btn:hover { background: #5a6268; }
+        .avatar { font-size: 4rem; text-align: center; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="avatar">👤</div>
+    <h1>📋 Mon Profil</h1>
+
+    <div class="info-row">
+        <span class="label">Nom d'utilisateur</span>
+        <span class="value" sec:authentication="name"></span>
+    </div>
+    <div class="info-row">
+        <span class="label">Rôles</span>
+        <span class="value">
+            <span th:each="role : ${roles}">
+                <span th:classappend="${role.contains('ADMIN')} ? 'badge-admin' : 'badge-role'"
+                      th:text="${role}"></span>
+            </span>
+        </span>
+    </div>
+    <div class="info-row">
+        <span class="label">Statut du compte</span>
+        <span class="value">✅ Actif</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Type d'authentification</span>
+        <span class="value">Base de données (JPA)</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Encodage mot de passe</span>
+        <span class="value">BCrypt 🔒</span>
+    </div>
+
+    <a href="/user/dashboard" class="btn">← Retour</a>
+</div>
+</body>
+</html>

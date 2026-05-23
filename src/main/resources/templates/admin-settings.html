@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Paramètres système</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { max-width: 800px; margin: auto; background: white;
+                     padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+        h1 { color: #dc3545; }
+        .info-row { display: flex; justify-content: space-between;
+                    padding: 10px 0; border-bottom: 1px solid #dee2e6; }
+        .label { font-weight: bold; color: #495057; }
+        .value { color: #28a745; }
+        .btn { display: inline-block; padding: 8px 16px; background: #6c757d;
+               color: white; text-decoration: none; border-radius: 4px;
+               margin-top: 1rem; }
+        .btn:hover { background: #5a6268; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>⚙️ Paramètres système</h1>
+
+    <div class="info-row">
+        <span class="label">Application</span>
+        <span class="value">Spring Security JPA</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Framework</span>
+        <span class="value">Spring Boot 3.x</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Base de données</span>
+        <span class="value">MySQL (security_db)</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Encodage mots de passe</span>
+        <span class="value">BCrypt</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Authentification</span>
+        <span class="value">JPA / UserDetailsService</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Statut</span>
+        <span class="value">✅ Opérationnel</span>
+    </div>
+
+    <a href="/admin/dashboard" class="btn">← Retour</a>
+</div>
+</body>
+</html>

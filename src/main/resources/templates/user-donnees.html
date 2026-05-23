@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Mes Données</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { max-width: 800px; margin: auto; background: white;
+                     padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+        h1 { color: #007bff; }
+        .card { border: 1px solid #dee2e6; border-radius: 6px;
+                padding: 1rem; margin: 1rem 0; background: #f8f9fa; }
+        .card h3 { margin: 0 0 8px; color: #343a40; }
+        .card p  { margin: 0; color: #6c757d; font-size: .95rem; }
+        .tag { display: inline-block; background: #007bff; color: white;
+               padding: 2px 10px; border-radius: 10px; font-size: .8rem;
+               margin-right: 4px; }
+        .btn { display: inline-block; padding: 8px 16px; background: #6c757d;
+               color: white; text-decoration: none; border-radius: 4px;
+               margin-top: 1.5rem; }
+        .btn:hover { background: #5a6268; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📦 Mes Données</h1>
+    <p>Bienvenue <strong sec:authentication="name"></strong>, voici vos ressources.</p>
+
+    <div class="card">
+        <h3>📁 Ressource 1</h3>
+        <p>Fichier de configuration personnelle.</p>
+        <br/>
+        <span class="tag">personnel</span>
+        <span class="tag">config</span>
+    </div>
+
+    <div class="card">
+        <h3>📊 Ressource 2</h3>
+        <p>Rapport d'activité du mois en cours.</p>
+        <br/>
+        <span class="tag">rapport</span>
+        <span class="tag">mensuel</span>
+    </div>
+
+    <div class="card">
+        <h3>🗂️ Ressource 3</h3>
+        <p>Historique des connexions récentes.</p>
+        <br/>
+        <span class="tag">historique</span>
+        <span class="tag">sécurité</span>
+    </div>
+
+    <a href="/user/dashboard" class="btn">← Retour</a>
+</div>
+</body>
+</html>

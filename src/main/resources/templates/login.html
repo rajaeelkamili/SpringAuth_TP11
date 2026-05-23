@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; display: flex; justify-content: center; 
+               align-items: center; height: 100vh; background: #f0f2f5; }
+        .box { background: white; padding: 2rem; border-radius: 8px; 
+               box-shadow: 0 2px 10px rgba(0,0,0,.1); width: 300px; }
+        input { width: 100%; padding: 8px; margin: 6px 0 14px; 
+                box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background: #007bff; 
+                 color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .error { color: red; font-size: .9rem; }
+        .success { color: green; font-size: .9rem; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>🔐 Connexion</h2>
+    <div th:if="${param.error}" class="error">Identifiants incorrects.</div>
+    <div th:if="${param.logout}" class="success">Déconnexion réussie.</div>
+    <form th:action="@{/login}" method="post">
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="username" required />
+        <label>Mot de passe</label>
+        <input type="password" name="password" required />
+        <button type="submit">Se connecter</button>
+    </form>
+</div>
+</body>
+</html>
